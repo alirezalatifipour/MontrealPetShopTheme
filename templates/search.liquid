@@ -1,0 +1,103 @@
+{% comment %}
+  Montreal Pet Shop – Search Page
+  صفحه نتایج جستجو
+{% endcomment %}
+
+<section class="search-page">
+  <div class="search-container">
+    <h1 class="search-title">
+      {{ 'general.search.title' | t }}
+    </h1>
+
+    <form method="get" action="/search" class="search-form">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}">
+      <button type="submit">{{ 'general.search.submit' | t }}</button>
+    </form>
+
+    {% if search.results_count > 0 %}
+      <p class="search-results-count">
+        {{ 'general.search.results_with_count' | t: count: search.results_count }}
+      </p>
+
+      <div class="search-results">
+        {% for item in search.results %}
+          <div class="search-item">
+            <a href="{{ item.url }}">
+              <img src="{{ item.image | img_url: '300x' }}" alt="{{ item.title }}">
+              <h2>{{ item.title }}</h2>
+              {% if item.price %}
+                <p>{{ item.price | money }}</p>
+              {% endif %}
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="no-results">{{ 'general.search.no_results' | t }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+.search-page {
+  max-width: 1000px;
+  margin: 4rem auto;
+  padding: 1rem;
+}
+
+.search-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.search-form {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.search-form input[type="search"] {
+  width: 60%;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.search-form button {
+  padding: 0.8rem 1.5rem;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.search-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.search-item h2 {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.search-item p {
+  color: #555;
+}
+
+.no-results {
+  text-align: center;
+  color: #999;
+  font-size: 1.1rem;
+}
+</style>

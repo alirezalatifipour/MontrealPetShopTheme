@@ -1,0 +1,125 @@
+{% comment %}
+  Montreal Pet Shop – Main Collection Page
+  نمایش محصولات دسته‌بندی خاص
+{% endcomment %}
+
+<section class="collection-page">
+  <div class="collection-header">
+    <h1>{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <p class="collection-description">{{ collection.description }}</p>
+    {% endif %}
+  </div>
+
+  <!-- فیلتر براساس دسته‌بندی یا ویژگی -->
+  {% if collection.filters.size > 0 %}
+    <div class="collection-filters">
+      {% for filter in collection.filters %}
+        <div class="filter-group">
+          <label>{{ filter.label }}</label>
+          <select onchange="location.href=this.value;">
+            {% for value in filter.values %}
+              <option value="{{ value.url }}">{{ value.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- نمایش محصولات -->
+  <div class="collection-products">
+    {% for product in collection.products %}
+      <div class="product-card">
+        <a href="{{ product.url }}">
+          <div class="product-image">
+            <img src="{{ product.featured_image | img_url: '400x' }}" alt="{{ product.title }}">
+          </div>
+          <div class="product-info">
+            <h3>{{ product.title }}</h3>
+            <p>{{ product.price | money }}</p>
+          </div>
+        </a>
+      </div>
+    {% else %}
+      <p>{{ 'collections.general.no_matches' | t }}</p>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+.collection-page {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.collection-header h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.collection-description {
+  font-size: 1rem;
+  color: #666;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.collection-filters {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: bold;
+}
+
+.filter-group select {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.collection-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 1rem;
+  text-align: center;
+  border-radius: 12px;
+  transition: box-shadow 0.3s;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product-image img {
+  max-width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.product-info h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+  color: #222;
+}
+
+.product-info p {
+  font-weight: bold;
+  color: #000;
+}
+</style>

@@ -1,0 +1,118 @@
+{% comment %}
+  Montreal Pet Shop – Featured Collections Section
+  نمایش مجموعه‌های برجسته (Featured Collections)
+{% endcomment %}
+
+<section class="featured-collections">
+  <div class="container">
+    <h2 class="section-title">Featured Collections</h2>
+    <div class="collections-grid">
+      {% for block in section.blocks %}
+        <div class="collection-item">
+          <a href="{{ block.settings.collection.url }}">
+            <img src="{{ block.settings.image | img_url: 'medium' }}" alt="{{ block.settings.collection.title }}">
+            <div class="collection-info">
+              <h3>{{ block.settings.collection.title }}</h3>
+              <p>{{ block.settings.collection.description | truncate: 100 }}</p>
+              <span class="btn">Shop Now</span>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+.featured-collections {
+  padding: 4rem 2rem;
+  background: #fafafa;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.collection-item {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  transition: box-shadow 0.3s;
+}
+
+.collection-item:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.collection-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.collection-info {
+  padding: 1rem;
+  text-align: center;
+}
+
+.collection-info h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.collection-info p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 0.75rem;
+}
+
+.collection-info .btn {
+  display: inline-block;
+  background: #111;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Featured Collections",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection Item",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Featured Collections",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

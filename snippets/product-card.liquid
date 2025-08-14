@@ -1,0 +1,97 @@
+{% comment %}
+  Montreal Pet Shop – Product Card
+  کارت محصول برای نمایش در لیست‌ها
+{% endcomment %}
+
+<div class="product-card">
+  <a href="{{ product.url | within: collection }}">
+    <div class="product-image">
+      <img src="{{ product.featured_image | img_url: '480x480' }}" alt="{{ product.title | escape }}">
+    </div>
+    <div class="product-info">
+      <h3 class="product-title">{{ product.title }}</h3>
+
+      {% if product.compare_at_price > product.price %}
+        <p class="product-price">
+          <span class="current-price">{{ product.price | money }}</span>
+          <span class="compare-price">{{ product.compare_at_price | money }}</span>
+        </p>
+      {% else %}
+        <p class="product-price">
+          <span class="current-price">{{ product.price | money }}</span>
+        </p>
+      {% endif %}
+
+      {% if product.available %}
+        <button class="add-to-cart-btn" onclick="window.location.href='{{ product.url }}'">
+          {{ 'products.product.view_details' | t }}
+        </button>
+      {% else %}
+        <p class="sold-out">{{ 'products.product.sold_out' | t }}</p>
+      {% endif %}
+    </div>
+  </a>
+</div>
+
+<style>
+.product-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 1rem;
+  text-align: center;
+}
+
+.product-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.product-price {
+  font-size: 1rem;
+  color: #333;
+}
+
+.compare-price {
+  text-decoration: line-through;
+  color: #999;
+  margin-left: 0.5rem;
+}
+
+.add-to-cart-btn {
+  margin-top: 1rem;
+  padding: 0.5rem 1.5rem;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #444;
+}
+
+.sold-out {
+  color: #c00;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+</style>

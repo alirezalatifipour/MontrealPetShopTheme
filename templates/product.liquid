@@ -1,0 +1,127 @@
+{% comment %}
+  Montreal Pet Shop – Product Page
+  صفحه‌ی تکی نمایش محصول (نسخه پیشرفته)
+{% endcomment %}
+
+<section class="product-page">
+  <div class="product-container">
+    <div class="product-images">
+      <img src="{{ product.featured_image | img_url: '720x720' }}" alt="{{ product.title }}">
+    </div>
+
+    <div class="product-details">
+      <h1 class="product-title">{{ product.title }}</h1>
+
+      {% if product.vendor %}
+        <p class="product-vendor">{{ product.vendor }}</p>
+      {% endif %}
+
+      {% if product.compare_at_price > product.price %}
+        <p class="product-price">
+          <span class="current-price">{{ product.price | money }}</span>
+          <span class="compare-price">{{ product.compare_at_price | money }}</span>
+        </p>
+      {% else %}
+        <p class="product-price">
+          <span class="current-price">{{ product.price | money }}</span>
+        </p>
+      {% endif %}
+
+      <div class="product-description">
+        {{ product.description }}
+      </div>
+
+      {% form 'product', product %}
+        <div class="product-form">
+          {% unless product.has_only_default_variant %}
+            <div class="product-variants">
+              {% for option in product.options_with_values %}
+                <label for="option-{{ forloop.index0 }}">{{ option.name }}</label>
+                <select id="option-{{ forloop.index0 }}" name="options[{{ option.name }}]">
+                  {% for value in option.values %}
+                    <option value="{{ value }}">{{ value }}</option>
+                  {% endfor %}
+                </select>
+              {% endfor %}
+            </div>
+          {% endunless %}
+
+          <button type="submit" name="add" class="add-to-cart-btn">
+            {{ 'products.product.add_to_cart' | t }}
+          </button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+<style>
+.product-page {
+  max-width: 1000px;
+  margin: 4rem auto;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.product-images img {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.product-details {
+  flex: 1;
+}
+
+.product-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-vendor {
+  color: #777;
+  margin-bottom: 1rem;
+}
+
+.product-price {
+  font-size: 1.5rem;
+  color: #222;
+  margin-bottom: 1rem;
+}
+
+.compare-price {
+  text-decoration: line-through;
+  color: #999;
+  margin-left: 0.5rem;
+}
+
+.product-description {
+  margin: 1.5rem 0;
+  line-height: 1.6;
+  color: #333;
+}
+
+.product-variants select {
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+.add-to-cart-btn {
+  background-color: #000;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #444;
+}
+</style>

@@ -1,0 +1,169 @@
+{% comment %}
+  Montreal Pet Shop – Footer Section
+  فوتر کامل با منوها و شبکه‌های اجتماعی
+{% endcomment %}
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-columns">
+
+      <!-- لوگو یا نام برند -->
+      <div class="footer-brand">
+        <h2 class="footer-logo">Montreal Pet Shop</h2>
+        <p class="footer-description">
+          {{ 'footer.shop_description' | t }}
+        </p>
+      </div>
+
+      <!-- منوهای قابل تنظیم -->
+      <div class="footer-menus">
+        {% for block in section.blocks %}
+          <div class="footer-menu">
+            <h4>{{ block.settings.menu_title }}</h4>
+            <ul>
+              {% for link in linklists[block.settings.menu].links %}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- شبکه‌های اجتماعی -->
+      <div class="footer-social">
+        <h4>{{ 'footer.follow_us' | t }}</h4>
+        <div class="social-icons">
+          {% if settings.social_facebook != blank %}
+            <a href="{{ settings.social_facebook }}" target="_blank">Facebook</a>
+          {% endif %}
+          {% if settings.social_instagram != blank %}
+            <a href="{{ settings.social_instagram }}" target="_blank">Instagram</a>
+          {% endif %}
+          {% if settings.social_twitter != blank %}
+            <a href="{{ settings.social_twitter }}" target="_blank">Twitter</a>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- کپی‌رایت -->
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: "%Y" }} Montreal Pet Shop – All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.site-footer {
+  background: #111;
+  color: #fff;
+  padding: 3rem 2rem;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  flex: 1 1 250px;
+}
+
+.footer-logo {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-description {
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
+.footer-menus {
+  display: flex;
+  flex: 2 1 500px;
+  gap: 2rem;
+}
+
+.footer-menu h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-menu li a {
+  color: #bbb;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-menu li a:hover {
+  color: #fff;
+}
+
+.footer-social {
+  flex: 1 1 200px;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin-right: 1rem;
+  color: #bbb;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: #777;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "menu_block",
+      "name": "Menu Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Menu Title",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Select Menu"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

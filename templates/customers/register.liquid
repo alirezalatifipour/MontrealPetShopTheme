@@ -1,0 +1,94 @@
+{% comment %}
+  Montreal Pet Shop – Customer Register Page
+  صفحه ثبت‌نام مشتری جدید
+{% endcomment %}
+
+<section class="register-page">
+  <div class="register-container">
+    <h1 class="register-title">{{ 'customer.register.title' | t }}</h1>
+
+    {% form 'create_customer' %}
+      {% if form.errors %}
+        <div class="form-errors">
+          <p>{{ form.errors | default_errors }}</p>
+        </div>
+      {% endif %}
+
+      <div class="form-field">
+        <label for="first_name">{{ 'customer.register.first_name' | t }}</label>
+        <input type="text" name="customer[first_name]" id="first_name" required>
+      </div>
+
+      <div class="form-field">
+        <label for="last_name">{{ 'customer.register.last_name' | t }}</label>
+        <input type="text" name="customer[last_name]" id="last_name" required>
+      </div>
+
+      <div class="form-field">
+        <label for="email">{{ 'customer.register.email' | t }}</label>
+        <input type="email" name="customer[email]" id="email" required>
+      </div>
+
+      <div class="form-field">
+        <label for="password">{{ 'customer.register.password' | t }}</label>
+        <input type="password" name="customer[password]" id="password" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="register-button">
+          {{ 'customer.register.submit' | t }}
+        </button>
+      </div>
+    {% endform %}
+  </div>
+</section>
+
+<style>
+.register-page {
+  max-width: 500px;
+  margin: 4rem auto;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.register-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.register-button {
+  background-color: #000;
+  color: #fff;
+  padding: 0.6rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.register-button:hover {
+  background-color: #444;
+}
+</style>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="{{ shop.description | escape }}">
+    
+    <title>{{ page_title }} | {{ shop.name }}</title>
+    {{ content_for_header }}
+
+    <!-- فونت گوگل -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- استایل سفارشی -->
+    <link rel="stylesheet" href="{{ 'style.css' | asset_url }}">
+
+    <!-- فاوآیکون -->
+    <link rel="shortcut icon" href="{{ 'favicon.png' | asset_url }}" type="image/png">
+  </head>
+
+  <body>
+    <!-- هدر سفارشی -->
+    {% section 'header' %}
+
+    <!-- انتخاب زبان (EN / FR) -->
+    <div class="language-switcher" style="text-align: right; padding: 0.5rem 1rem;">
+      {% if localization.available_locales.size > 1 %}
+        {% for locale in localization.available_locales %}
+          <a href="{{ locale.root_url }}" {% if locale.iso_code == localization.locale.iso_code %}style="font-weight:bold;"{% endif %}>
+            {{ locale.iso_code | upcase }}
+          </a>
+          {% unless forloop.last %} | {% endunless %}
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <!-- محتوای اصلی -->
+    <main role="main">
+      {{ content_for_layout }}
+    </main>
+
+    <!-- فوتر سفارشی -->
+    {% section 'footer' %}
+
+    <!-- اسکریپت‌های Shopify -->
+    {{ content_for_footer }}
+  </body>
+</html>

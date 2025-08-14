@@ -1,0 +1,109 @@
+{% comment %}
+  Montreal Pet Shop – Customer Login Page
+  صفحه ورود کاربر برای حساب مشتری
+{% endcomment %}
+
+<section class="login-page">
+  <div class="login-container">
+    <h1 class="login-title">{{ 'customer.login.title' | t }}</h1>
+
+    {% form 'customer_login' %}
+      {% if form.errors %}
+        <div class="form-errors">
+          <p>{{ form.errors | default_errors }}</p>
+        </div>
+      {% endif %}
+
+      <div class="form-field">
+        <label for="customer_email">{{ 'customer.login.email' | t }}</label>
+        <input type="email" name="customer[email]" id="customer_email" required>
+      </div>
+
+      <div class="form-field">
+        <label for="customer_password">{{ 'customer.login.password' | t }}</label>
+        <input type="password" name="customer[password]" id="customer_password" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="login-button">{{ 'customer.login.sign_in' | t }}</button>
+        <a href="{{ routes.account_register_url }}" class="register-link">{{ 'customer.login.create_account' | t }}</a>
+      </div>
+
+      <div class="form-links">
+        <a href="{{ routes.account_reset_password_url }}">{{ 'customer.login.forgot_password' | t }}</a>
+      </div>
+    {% endform %}
+  </div>
+</section>
+
+<style>
+.login-page {
+  max-width: 500px;
+  margin: 4rem auto;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.login-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+.form-field {
+  margin-bottom: 1.5rem;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.login-button {
+  background-color: #000;
+  color: #fff;
+  padding: 0.6rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background-color: #444;
+}
+
+.register-link {
+  font-size: 0.95rem;
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.form-links {
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
+.form-links a {
+  font-size: 0.9rem;
+  color: #888;
+  text-decoration: underline;
+}
+</style>

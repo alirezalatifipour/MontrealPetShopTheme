@@ -1,0 +1,95 @@
+{% comment %}
+  Montreal Pet Shop – Search Results Section
+  نمایش نتایج جستجوی محصولات
+{% endcomment %}
+
+<section class="search-results">
+  <div class="search-header">
+    <h1 class="search-title">
+      {{ 'search.results_title' | t }}: "{{ search.terms }}"
+    </h1>
+    <p class="search-count">
+      {{ search.results_count }} {{ 'search.results_found' | t }}
+    </p>
+  </div>
+
+  {% if search.results_count > 0 %}
+    <div class="product-grid">
+      {% for item in search.results %}
+        {% if item.object_type == 'product' %}
+          <div class="product-card">
+            <a href="{{ item.url }}">
+              <img src="{{ item.featured_image | img_url: '400x400' }}" alt="{{ item.title }}">
+              <h3 class="product-title">{{ item.title }}</h3>
+              <p class="product-price">{{ item.price | money }}</p>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-results">{{ 'search.no_results' | t }}</p>
+  {% endif %}
+</section>
+
+<style>
+.search-results {
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 1rem;
+}
+
+.search-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.search-title {
+  font-size: 2rem;
+}
+
+.search-count {
+  font-size: 1rem;
+  color: #777;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.product-title {
+  font-size: 1.1rem;
+  color: #222;
+}
+
+.product-price {
+  color: #555;
+}
+.no-results {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #888;
+  margin-top: 2rem;
+}
+</style>

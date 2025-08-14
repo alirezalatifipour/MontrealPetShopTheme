@@ -1,0 +1,99 @@
+{% comment %}
+  Montreal Pet Shop – Collection Page Template
+  نمایش لیست محصولات یک مجموعه (مثلاً سگ‌ها)
+{% endcomment %}
+
+<section class="collection-page">
+  <header class="collection-header">
+    <h1>{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <p class="collection-description">{{ collection.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if collection.products_count > 0 %}
+    <div class="collection-grid">
+      {% for product in collection.products %}
+        <div class="product-card">
+          <a href="{{ product.url }}">
+            <img src="{{ product.featured_image | img_url: '480x480' }}" alt="{{ product.title }}">
+            <h2>{{ product.title }}</h2>
+            <p class="price">
+              {% if product.compare_at_price > product.price %}
+                <span class="new-price">{{ product.price | money }}</span>
+                <span class="old-price">{{ product.compare_at_price | money }}</span>
+              {% else %}
+                <span class="new-price">{{ product.price | money }}</span>
+              {% endif %}
+            </p>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="no-products">{{ 'collections.general.no_products' | t }}</p>
+  {% endif %}
+</section>
+
+<style>
+.collection-page {
+  padding: 3rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.collection-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.collection-description {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 2rem auto;
+  color: #555;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  text-align: center;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 1rem;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.product-card h2 {
+  font-size: 1.1rem;
+  color: #222;
+  margin-bottom: 0.5rem;
+}
+
+.price {
+  font-size: 1rem;
+  color: #000;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #999;
+  margin-left: 0.5rem;
+}
+</style>

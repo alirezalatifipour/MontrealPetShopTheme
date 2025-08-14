@@ -1,0 +1,24 @@
+{
+  "general": {
+    "welcome": "Welcome to Montreal Pet Shop!",
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "search": "Search our store",
+    "language": "Language",
+    "free_shipping_banner": "Free shipping on orders over $100!"
+  },
+  "buttons": {
+    "shop_now": "Shop Now",
+    "add_to_cart": "Add to Cart",
+    "view_all": "View All",
+    "browse": "Browse"
+  },
+  "pets": {
+    "dogs": "Dogs",
+    "cats": "Cats",
+    "birds": "Birds",
+    "fish": "Fish",
+    "horses": "Horses",
+    "small_animals": "Small Animals"
+  }
+}

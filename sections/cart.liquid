@@ -1,0 +1,155 @@
+{% comment %}
+  Montreal Pet Shop – Shopping Cart Page
+  صفحه سبد خرید با جدول محصولات، قیمت و دکمه ادامه پرداخت
+{% endcomment %}
+
+<section class="cart-page">
+  <div class="cart-container">
+    <h1 class="cart-title">{{ 'cart.title' | t }}</h1>
+
+    {% if cart.item_count > 0 %}
+      <form action="/cart" method="post" novalidate>
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>{{ 'cart.product' | t }}</th>
+              <th>{{ 'cart.price' | t }}</th>
+              <th>{{ 'cart.quantity' | t }}</th>
+              <th>{{ 'cart.total' | t }}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in cart.items %}
+              <tr>
+                <td class="cart-product">
+                  <a href="{{ item.url }}">
+                    <img src="{{ item.image | img_url: '100x' }}" alt="{{ item.product.title }}">
+                    <span>{{ item.product.title }}</span>
+                  </a>
+                </td>
+                <td>{{ item.final_price | money }}</td>
+                <td>
+                  <input type="number"
+                         name="updates[]"
+                         value="{{ item.quantity }}"
+                         min="1"
+                         class="quantity-input">
+                </td>
+                <td>{{ item.line_price | money }}</td>
+                <td>
+                  <a href="/cart/change?line={{ forloop.index }}&quantity=0" class="remove-item">×</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="cart-footer">
+          <div class="cart-total">
+            <strong>{{ 'cart.subtotal' | t }}:</strong>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          <div class="cart-buttons">
+            <input type="submit" name="update" value="{{ 'cart.update' | t }}" class="update-cart-button">
+            <a href="/checkout" class="checkout-button">{{ 'cart.checkout' | t }}</a>
+          </div>
+        </div>
+      </form>
+    {% else %}
+      <p class="cart-empty">{{ 'cart.empty' | t }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+.cart-page {
+  padding: 3rem 1rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.cart-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+}
+
+.cart-table th,
+.cart-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.cart-product {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cart-product img {
+  width: 60px;
+  border-radius: 8px;
+}
+
+.quantity-input {
+  width: 60px;
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.remove-item {
+  font-size: 1.25rem;
+  color: red;
+  text-decoration: none;
+}
+
+.cart-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cart-total {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.cart-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.update-cart-button,
+.checkout-button {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  background: #333;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.checkout-button:hover,
+.update-cart-button:hover {
+  background: #555;
+}
+
+.cart-empty {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #777;
+}
+</style>
